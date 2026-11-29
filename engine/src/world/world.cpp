@@ -69,9 +69,10 @@ std::size_t World::poll() {
             continue; // Unloaded requests, including cancellations, are intentionally discarded.
         try {
             work.job.get();
-            if (!work.output->has_value())
+            auto generated = std::move(*work.output);
+            if (!generated.has_value())
                 throw std::runtime_error("generator produced no section");
-            if (chunk->accept_generated(work.revision, std::move(work.output->value())))
+            if (chunk->accept_generated(work.revision, std::move(*generated)))
                 ++accepted;
         } catch (...) {
             chunks_.erase(chunk->position());
