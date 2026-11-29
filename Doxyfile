@@ -1,0 +1,13 @@
+PROJECT_NAME           = VoxelMC
+PROJECT_BRIEF          = "C++23 headless voxel engine foundation"
+OUTPUT_DIRECTORY       = build/docs
+INPUT                  = engine/include README.md
+FILE_PATTERNS          = *.hpp *.md
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+USE_MDFILE_AS_MAINPAGE  = README.md
+HAVE_DOT               = NO
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES

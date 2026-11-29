@@ -5,11 +5,12 @@
 #include <voxelmc/core/job_system.hpp>
 
 #include <cstddef>
+#include <cstdint>
 #include <functional>
 #include <memory>
 
 namespace voxelmc {
-enum class EngineState { stopped, running };
+enum class EngineState : std::uint8_t { stopped, running };
 struct LifecycleEvent {
     EngineState state;
 };

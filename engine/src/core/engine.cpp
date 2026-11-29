@@ -1,5 +1,6 @@
 #include <voxelmc/core/engine.hpp>
 
+#include <algorithm>
 #include <cmath>
 #include <spdlog/spdlog.h>
 #include <stdexcept>

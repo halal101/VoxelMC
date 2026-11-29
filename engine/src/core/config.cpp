@@ -1,6 +1,8 @@
 #include <voxelmc/core/config.hpp>
 
+#include <array>
 #include <cmath>
+#include <fstream>
 #include <system_error>
 #include <toml++/toml.hpp>
 
@@ -18,12 +20,17 @@ std::expected<void, std::string> validate_config(const EngineConfig &config) {
     return {};
 }
 std::expected<EngineConfig, std::string> load_config(const std::filesystem::path &path) {
-    std::error_code error;
-    const auto size = std::filesystem::file_size(path, error);
-    if (error || size > 65536)
+    std::ifstream input(path, std::ios::binary);
+    if (!input)
+        return std::unexpected("configuration is unreadable");
+    std::array<char, 65537> bytes{};
+    input.read(bytes.data(), static_cast<std::streamsize>(bytes.size()));
+    const auto count = input.gcount();
+    if (input.bad() || count > 65536)
         return std::unexpected("configuration is unreadable or exceeds 64 KiB");
     try {
-        const auto table = toml::parse_file(path.string());
+        const auto table =
+            toml::parse(std::string_view(bytes.data(), static_cast<std::size_t>(count)));
         EngineConfig result;
         const auto read_size = [&](const char *key, std::size_t &value) {
             if (!table.contains(key))

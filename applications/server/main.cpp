@@ -16,7 +16,7 @@ int main(int argc, char **argv) {
         }
         voxelmc::Engine engine(config);
         engine.start();
-        auto job = engine.jobs().submit([](std::stop_token) {});
+        auto job = engine.jobs().submit([](const std::stop_token &) {});
         job.get();
         std::size_t ticks = 0;
         const auto frame = engine.advance(0.05, [&](double) { ++ticks; }, [](double) {});

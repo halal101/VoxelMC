@@ -17,3 +17,21 @@ if(VOXELMC_BUILD_TESTS)
         GIT_TAG 6910c9d9165801d8827d628cb72eb7ea9dd538c5)
     FetchContent_MakeAvailable(googletest)
 endif()
+set(ZSTD_BUILD_PROGRAMS OFF CACHE BOOL "" FORCE)
+set(ZSTD_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(ZSTD_BUILD_SHARED OFF CACHE BOOL "" FORCE)
+set(ZSTD_BUILD_STATIC ON CACHE BOOL "" FORCE)
+set(ZSTD_LEGACY_SUPPORT OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(zstd
+    GIT_REPOSITORY https://github.com/facebook/zstd.git
+    GIT_TAG ac66b19e6bd6b83238bf008eecc1298105298532
+    SOURCE_SUBDIR build/cmake)
+FetchContent_MakeAvailable(zstd)
+if(VOXELMC_BUILD_BENCHMARKS)
+    set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
+    set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+    FetchContent_Declare(benchmark
+        GIT_REPOSITORY https://github.com/google/benchmark.git
+        GIT_TAG 96afad55c79e02f5dfca1374e772c2be72ba631b)
+    FetchContent_MakeAvailable(benchmark)
+endif()
