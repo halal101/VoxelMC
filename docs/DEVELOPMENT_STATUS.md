@@ -1,7 +1,8 @@
 # Development status
 
 Branch: `feat/headless-foundation`, based on remote main `5908b11`.
-Latest previously verified commit: `952f944` (C++23/core foundation, 8 tests).
+Latest verified source commit: `11fb85e658b315a2b1166593623c0bad66e5df9d`.
+Earlier coherent commits: `952f944` (core), `4ab4890` (world/mesh/archive).
 Current work package: headless phases 0–2 plus CPU meshing/persistence prototypes.
 The complete master request is preserved in MASTER_SPECIFICATION.md.
 
@@ -30,8 +31,11 @@ Linux x86-64, GCC 14.2, CMake 3.31.6, Ninja 1.11.1.4. Debug has passed all
 also passed all 29 checks after the final source cleanups. All four
 verified incremental builds produced no compiler warnings. Twelve public headers
 compiled standalone with warnings as errors. Formatting and diff checks passed.
-Strict clang-tidy analysis is completing; its outcome will be recorded before
-handoff. Benchmark results have not yet been published. Windows/Android/Vulkan runtime verification has not been performed.
+All 13 runtime/benchmark translation units passed clang-tidy 19.1.0 with
+project warnings treated as errors (12 passed in the full run; World was fixed
+and rechecked independently). CPU benchmarks completed (five repetitions each); raw JSON and measured
+median results are retained in PERFORMANCE.md and docs/performance.
+Windows/Android/Vulkan runtime verification has not been performed.
 
 ## Remote operations
 

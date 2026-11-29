@@ -14,3 +14,15 @@
 
 The master specification governs the longer roadmap. This first work package
 must remain independently buildable and honest about unimplemented features.
+
+## First work package outcome
+
+Foundation and headless world package are implemented and committed. All four
+Linux configurations pass 29 checks each. CPU reference/culled/greedy meshing
+and single-section persistence are implemented early to validate world data
+without graphics. See VALIDATION.md for actual commands and DEVELOPMENT_STATUS.md
+for precise phase limits. Remote writes are blocked by integration HTTP 403.
+
+Resume with phase 3's SDL3/Vulkan/VMA textured cube and camera. Do not add empty
+future subsystem targets. Full region storage and automatic streaming remain
+follow-up tasks before calling the sandbox or complete voxel-world phase done.
