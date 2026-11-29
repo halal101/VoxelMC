@@ -1,0 +1,5 @@
+Checks: '-*,bugprone-*,performance-*,portability-*,modernize-use-nullptr'
+WarningsAsErrors: ''
+HeaderFilterRegex: 'engine/include/voxelmc/.*'
+CheckOptions:
+  bugprone-easily-swappable-parameters.MinimumLength: '4'
