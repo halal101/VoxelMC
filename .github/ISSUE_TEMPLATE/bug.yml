@@ -1,0 +1,15 @@
+name: Bug report
+description: Report a reproducible engine defect
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Commit, compiler, OS, build preset, and logs
+    validations:
+      required: true
