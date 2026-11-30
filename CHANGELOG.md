@@ -13,3 +13,4 @@
 - Add a generate/edit/mesh/save/reload headless application and CPU benchmarks.
 - Close configuration read-size race by parsing one bounded open-file snapshot.
 - Fix MSVC compilation of const job cancellation while preserving shared stop state.
+- Make CRC32 digest width explicit in archive tests to avoid MSVC promotion warnings.

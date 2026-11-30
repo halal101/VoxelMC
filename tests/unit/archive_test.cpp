@@ -31,7 +31,8 @@ void checksum(std::vector<std::byte> &bytes) {
         for (int i = 0; i < 8; ++i)
             crc = (crc >> 1) ^ ((0U - (crc & 1U)) & 0xedb88320U);
     }
-    append(bytes, ~crc, 4);
+    const std::uint32_t digest = ~crc;
+    append(bytes, digest, 4);
 }
 std::vector<std::byte> forged_payload(std::span<const std::byte> raw) {
     auto registry = make_registry();

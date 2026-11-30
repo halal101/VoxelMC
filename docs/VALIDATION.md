@@ -69,3 +69,13 @@ no const_cast or platform conditional. Jobs.ConstHandleCopyCancelsRunningJob
 verifies cancellation reaches both the original handle and the running token.
 The corrected Linux Debug build passed all 30 checks; formatting/whitespace checks
 passed. Windows compilation/testing is verified by the corresponding remote CI run.
+
+Verified remote correction: [https://github.com/halal101/VoxelMC/actions/runs/46442539595](https://github.com/halal101/VoxelMC/actions/runs/46442539595), commit
+`0e5228c32c89fbcc5bfbd01c44db6413db4f0586`. All seven jobs succeeded:
+Windows Debug and the four Linux configurations each passed 30/30 checks;
+formatting and static analysis passed. Windows used MSVC 14.44 and the headless
+lifecycle smoke test also passed. No Windows graphical runtime is claimed.
+
+MSVC additionally warned C4319 on implicit widening of an inverted CRC32 in the
+test helper. An explicit uint32_t digest now makes that intended width clear;
+all five archive tests were re-executed successfully after this cleanup.

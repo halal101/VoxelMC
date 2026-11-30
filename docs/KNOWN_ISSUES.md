@@ -12,7 +12,10 @@ The first remote CI run passed four Linux configurations, formatting and static
 analysis. Windows compilation exposed a nonportable const call to
 `std::stop_source::request_stop()`. Cancellation now requests stop through a local
 copy sharing the same stop state. A regression covers a const handle copy
-cancelling running work. Check the branch's latest Actions run for Windows results.
+cancelling running work. [Run 46442539595](https://github.com/halal101/VoxelMC/actions/runs/46442539595)
+passed all seven jobs; Windows built successfully, passed all 30 tests and ran
+the lifecycle smoke test. The MSVC checksum-promotion warning in a test helper
+is also addressed with an explicit 32-bit digest.
 
 ## Engine scope
 
