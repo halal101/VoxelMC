@@ -2,15 +2,17 @@
 
 ## GitHub access
 
-The connector and CLI authenticate as halal101. Repository metadata reports
-admin/push access, but issue creation, milestone creation and HTTPS branch push
-all return HTTP 403, "Resource not accessible by integration" / "Permission to
-halal101/VoxelMC.git denied to halal101". Cloud push-access recovery also failed
-to verify the connection and provided no installation URL. No remote writes,
-PR, release, tag, issue or milestone are claimed. The initial remote main branch
-is preserved; commits are on local feat/headless-foundation. Reconnect the
-GitHub connection or have an admin verify the integration's repository/write
-permissions, then recheck access before retrying the original push.
+The initial integration returned HTTP 403 for pushes, issues and milestones.
+Push access was repaired and the headless foundation was successfully published
+to `feat/headless-foundation`. The authenticated owner remains halal101. Issue
+and milestone creation have not been retried; their earlier failures do not imply
+that branch pushes remain blocked.
+
+The first remote CI run passed four Linux configurations, formatting and static
+analysis. Windows compilation exposed a nonportable const call to
+`std::stop_source::request_stop()`. Cancellation now requests stop through a local
+copy sharing the same stop state. A regression covers a const handle copy
+cancelling running work. Check the branch's latest Actions run for Windows results.
 
 ## Engine scope
 
@@ -32,7 +34,7 @@ permissions, then recheck access before retrying the original push.
 - Event and World APIs are owner-thread only. Jobs require cooperative work;
   shutdown from a worker or synchronous same-pool waits inside tasks are unsupported.
   Sustained urgent jobs can starve background work; no fairness guarantee is made.
-- Windows CI is configured but no remote workflow has run from these local changes.
+- Windows is checked by the Windows Server 2022/MSVC CI job; this workspace is Linux.
   Cross-platform noise bit identity and power-loss recovery have not been verified.
 
 ## Resolved during implementation

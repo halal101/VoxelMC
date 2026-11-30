@@ -12,3 +12,4 @@
 - Add bounded Zstandard section archives, checksums and atomic file replacement.
 - Add a generate/edit/mesh/save/reload headless application and CPU benchmarks.
 - Close configuration read-size race by parsing one bounded open-file snapshot.
+- Fix MSVC compilation of const job cancellation while preserving shared stop state.

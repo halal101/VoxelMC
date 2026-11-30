@@ -20,7 +20,9 @@ struct JobHandle {
     std::shared_future<void> completion;
     std::stop_source cancellation;
     void cancel() const noexcept {
-        cancellation.request_stop();
+        // Copies share the stop state; request_stop itself is non-const in the standard API.
+        auto source = cancellation;
+        source.request_stop();
     }
     void get() const {
         completion.get();

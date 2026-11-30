@@ -103,6 +103,24 @@ TEST(Jobs, PriorityCapacityAndCancellation) {
     EXPECT_THROW(low.get(), std::runtime_error);
     EXPECT_EQ(order, (std::vector{2}));
 }
+TEST(Jobs, ConstHandleCopyCancelsRunningJob) {
+    JobSystem jobs(1);
+    std::promise<void> entered;
+    std::promise<void> release;
+    auto gate = release.get_future();
+    const auto original = jobs.submit([&](const std::stop_token &stop) {
+        entered.set_value();
+        gate.wait();
+        EXPECT_TRUE(stop.stop_requested());
+    });
+    entered.get_future().wait();
+    const auto copy = original;
+    copy.cancel();
+    EXPECT_TRUE(original.cancellation.stop_requested());
+    release.set_value();
+    original.get();
+    EXPECT_NO_THROW(copy.get());
+}
 TEST(Jobs, StressMultipleProducers) {
     JobSystem jobs(4, 4096);
     std::atomic<int> count = 0;

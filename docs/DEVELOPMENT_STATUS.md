@@ -1,7 +1,7 @@
 # Development status
 
 Branch: `feat/headless-foundation`, based on remote main `5908b11`.
-Latest verified source commit: `11fb85e658b315a2b1166593623c0bad66e5df9d`.
+Headless milestone baseline: `11fb85e658b315a2b1166593623c0bad66e5df9d`.
 Earlier coherent commits: `952f944` (core), `4ab4890` (world/mesh/archive).
 Current work package: headless phases 0–2 plus CPU meshing/persistence prototypes.
 The complete master request is preserved in MASTER_SPECIFICATION.md.
@@ -44,14 +44,22 @@ with default main; metadata reports admin and push permissions. Initial history
 contained only README and MIT license; it is preserved. Git author uses the
 halal101 noreply identity already recorded in the initial remote commit.
 
-Issue creation, milestone creation and feature-branch HTTPS push returned HTTP
-403. The cloud access-recovery query could not verify access and supplied no
-installation URL. No remote issue, milestone, push, PR, release or tag was created.
-Follow KNOWN_ISSUES.md to repair the connection before retrying remote writes.
+Initial issue/milestone creation and HTTPS push returned HTTP 403. Push access
+was subsequently repaired and all four foundation commits were published to
+`feat/headless-foundation`. Issue and milestone creation have not been retried.
+
+First CI run: https://github.com/halal101/VoxelMC/actions/runs/46440994820 .
+Six jobs passed (four Linux builds/tests, formatting and static analysis).
+Windows failed compiling a const call to non-const `stop_source::request_stop`.
+The portability correction copies the source before requesting stop, preserving
+shared cancellation and the const handle API. All 30 current Linux Debug checks
+pass, including a new const-handle/running-job regression. See the latest branch
+Actions run for platform-specific verification of the correction.
 
 ## Phase acceptance and next actions
 
-- Phase 0: local build/test foundation delivered; remote CI execution blocked.
+- Phase 0: build/test foundation published; six first-run CI jobs passed, with
+  the Windows portability correction tracked in subsequent commits.
 - Phase 1: functional core foundation delivered. Platform/window abstraction,
   general resource manager and comprehensive runtime diagnostics remain pending.
 - Phase 2: generated sections can be queried, edited, serialized and tested

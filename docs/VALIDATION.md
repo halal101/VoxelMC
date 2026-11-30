@@ -42,7 +42,7 @@ Independent build directories reused already populated FetchContent source trees
 via FETCHCONTENT_SOURCE_DIR_* overrides. Those overrides do not change dependency
 commits. No graphics dependencies were required.
 
-Not executed: GitHub Actions, Windows runtime/compiler, Android cross-build or
+At the baseline above, not executed: GitHub Actions, Windows runtime/compiler, Android cross-build or
 hardware runtime, Vulkan validation, Doxygen generation, ThreadSanitizer, or
 coverage-guided fuzzing. No stable release qualification is claimed.
 
@@ -58,3 +58,14 @@ clang-tidy engine/src/world/world.cpp -p build/linux-release --quiet --warnings-
 
 Final per-preset CTest totals: Debug 29/29, Release 29/29, ASan 29/29 and UBSan
 29/29. The final source delta has no uncommitted code changes.
+
+## Windows cancellation portability regression
+
+The first published CI run (46440994820) passed six jobs but failed Windows
+compilation with MSVC C2662 in JobHandle::cancel: request_stop is non-const in the
+standard stop_source interface. GCC accepted the original const call. The fix
+copies the source (sharing its stop state) before requesting cancellation, with
+no const_cast or platform conditional. Jobs.ConstHandleCopyCancelsRunningJob
+verifies cancellation reaches both the original handle and the running token.
+The corrected Linux Debug build passed all 30 checks; formatting/whitespace checks
+passed. Windows compilation/testing is verified by the corresponding remote CI run.
